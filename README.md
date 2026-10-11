@@ -1,20 +1,18 @@
 # disself
 
-TypeScript library for the Discord user-account API. Composer-style middleware,
-contexts, scenes, multi-account orchestrator, captcha pipeline, proxy pool.
+typescript library for the discord user-account api. composer-style middleware, contexts, scenes, multi-account orchestrator, captcha pipeline, proxy pool.
 
-## Disclaimer
+## disclaimer
 
-Automating user accounts violates Discord's Terms of Service. Accounts can be
-terminated. Use only on accounts you can afford to lose.
+automating user accounts violates discord's terms of service. accounts can be terminated. use only on accounts you can afford to lose.
 
-## Install
+## install
 
 ```bash
 npm install disself
 ```
 
-## Quick start
+## quick start
 
 ```ts
 import { Client } from "disself";
@@ -29,31 +27,25 @@ bot.hear(/^hello/i, (ctx) => ctx.reply(`hi, ${ctx.message.author.username}`));
 await bot.start();
 ```
 
-## Highlights
+## highlights
 
-- REST client: bucket rate limits, super-properties, captcha retry pipeline.
-- Gateway shard: heartbeat with jitter, RESUME, optional zlib-stream, smart
-  reconnect with exponential backoff.
-- Composer with `hear()` / `command()` and middleware chain.
-- Contexts: `MessageContext` (`send`, `reply`, `delete`, `startTyping`),
-  `GuildContext`.
-- Scenes / FSM with memory and Redis-compatible storage.
-- `Client.waitFor("message", filter, timeout)` for awaitable flows.
-- Component interactions: button clicks, select menus, modal submits,
-  slash command invocation as a user.
-- Multi-account `Hub` with shared proxy pool, captcha solver, rotating
-  client_build_number.
-- `ProxyPool` with health checks; `BuildNumberFetcher` for fresh fingerprints.
-- Captcha solvers (2captcha, CapMonster/Capsolver) and a `CaptchaSolver`
-  interface for custom services.
-- Member list aggregator (op 14 lazy guild walking).
-- `MessageCollector`, `ReactionCollector`.
-- Builders: embed, file uploads, paginator, cooldowns, scheduler, logger,
-  permissions, markdown helpers.
-- Anti-detect helpers: UA pool, token validator, dcfduid cookie loader.
-- CLI: `disself token-info`, `disself gateway-ping`, `disself build-number`.
+- rest client: bucket rate limits, super-properties, captcha retry pipeline
+- gateway shard: heartbeat with jitter, resume, optional zlib-stream, smart reconnect with exponential backoff
+- composer with `hear()` / `command()` and a middleware chain
+- contexts: `MessageContext` (`send`, `reply`, `delete`, `startTyping`), `GuildContext`
+- scenes / fsm with memory and redis-compatible storage
+- `Client.waitFor("message", filter, timeout)` for awaitable flows
+- component interactions: button clicks, select menus, modal submits, slash command invocation as a user
+- multi-account `Hub` with a shared proxy pool, captcha solver and rotating client_build_number
+- `ProxyPool` with health checks, `BuildNumberFetcher` for fresh fingerprints
+- captcha solvers (2captcha, capmonster/capsolver) and a `CaptchaSolver` interface for custom services
+- member list aggregator (op 14 lazy guild walking)
+- `MessageCollector`, `ReactionCollector`
+- builders: embed, file uploads, paginator, cooldowns, scheduler, logger, permissions, markdown helpers
+- anti-detect helpers: ua pool, token validator, dcfduid cookie loader
+- cli: `disself token-info`, `disself gateway-ping`, `disself build-number`
 
-## Multi-account with proxies and captcha
+## multi-account with proxies and captcha
 
 ```ts
 import { Hub, ProxyPool, TwoCaptchaSolver } from "disself";
@@ -79,7 +71,7 @@ for (const m of hub.clients) {
 }
 ```
 
-## Scenes
+## scenes
 
 ```ts
 import { Scenes } from "disself";
@@ -102,7 +94,7 @@ bot.use(scenes.middleware());
 bot.command("!start", (ctx) => ctx.scene.enter("ask-name"));
 ```
 
-## Component interactions
+## component interactions
 
 ```ts
 import { clickButton, submitSelectMenu } from "disself";
@@ -111,7 +103,7 @@ await clickButton(bot, message, "row0_button1");
 await submitSelectMenu(bot, message, "row0_select0", ["option_a"]);
 ```
 
-## Decorators
+## decorators
 
 ```ts
 import { Client, command, hear, attachClass } from "disself";
@@ -127,13 +119,13 @@ class Handlers {
 attachClass(bot, new Handlers());
 ```
 
-## Build
+## build
 
 ```bash
 npm install
 npm run build
 ```
 
-## License
+## license
 
-MIT.
+mit.

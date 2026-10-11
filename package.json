@@ -1,7 +1,7 @@
 {
   "name": "disself",
   "version": "0.1.0",
-  "description": "TypeScript library for the Discord user-account API.",
+  "description": "typescript library for the discord user-account api",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
